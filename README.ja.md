@@ -4,12 +4,13 @@
 
 [English](README.md)
 
-## 公開済みの研究
+## 公開済みの成果と貢献
 
 | 研究 | 数学的な結果 | 証明と再現 |
 | --- | --- | --- |
 | [Local TP2](https://github.com/51mns/Local-TP2) | 元の問題が指定する隣接 Laurent 係数の小行列式は、終端添字を含むすべての有限経路で正。 | Lean 4 で二つの定理表現を検証。 [v1.0.0](https://github.com/51mns/Local-TP2/releases/tag/v1.0.0) · [日本語の説明](https://github.com/51mns/Local-TP2/blob/v1.0.0/README.ja.md) |
 | [Mirror Markov](https://github.com/51mns/Mirror-Markov) | §6.1 の印刷版の符号への反例と固定枝での修正式、§6.2 の係数の厳密正値性、§6.3 の指定された最大次数での一意性。 | Mirror Markov の変異木について Lean 4 で検証。 [v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語の説明](https://github.com/51mns/Mirror-Markov/blob/v0.2.0/README.ja.md) |
+| [一般化離散 Markov スペクトル](GYODA.md#日本語) | Shoma Nakabayashi が、任意のパラメータで分数ラベルの単射性を主張した旧予想7.6に対し、無限反例族を提供。等パラメータの予想7.8は未解決。 | 行田氏のプレプリントの命題7.7と謝辞に貢献を明記。 [arXiv:2512.04547v5](https://arxiv.org/html/2512.04547v5) |
 
 ## 検証記録の読み方
 
@@ -19,4 +20,4 @@
 
 ## 引用とAI利用
 
-AIMath Research は AI 支援を用いた数学研究を案内します。引用情報、貢献者、ライセンスは各研究の記録を参照してください。
+AIMath Research は AI 支援を用いた数学研究を案内し、個々の貢献は出典に沿って記載します。成果を引用するときは、該当するリリースまたは原論文を指定してください。 [ポータルの引用情報](CITATION.cff) · [ポータルのライセンス](LICENSE.md)

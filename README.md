@@ -4,12 +4,13 @@
 
 [日本語](README.ja.md)
 
-## Published research
+## Public results and contributions
 
 | Project | Mathematical result | Evidence |
 | --- | --- | --- |
 | [Local TP2](https://github.com/51mns/Local-TP2) | The specified adjacent Laurent-coefficient minor is positive along every finite path in the original problem, including the terminal index. | Lean 4 verifies both endpoint formulations. [Release v1.0.0](https://github.com/51mns/Local-TP2/releases/tag/v1.0.0) · [Replay](https://github.com/51mns/Local-TP2#reproducing-the-check) |
 | [Mirror Markov](https://github.com/51mns/Mirror-Markov) | A counterexample to the printed §6.1 sign, a corrected fixed-branch identity, strict coefficient positivity in §6.2, and the specified maximum-degree uniqueness in §6.3. | Lean 4 verifies the named statements in the mirror mutation tree. [Release v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [Replay](https://github.com/51mns/Mirror-Markov/blob/v0.2.0/README.md#reproduce) |
+| [Generalized discrete Markov spectra](GYODA.md) | Shoma Nakabayashi supplied an infinite family of counterexamples to the former Conjecture 7.6, which asserted that the map from fraction labels to generalized Markov numbers is injective for arbitrary parameters. The equal-parameter Conjecture 7.8 remains open. | The contribution is credited in Yasuaki Gyoda’s preprint, immediately before Proposition 7.7 and in the acknowledgements. [arXiv:2512.04547v5](https://arxiv.org/html/2512.04547v5) |
 
 ## How to read the evidence
 
@@ -19,4 +20,4 @@ New results enter this index after their mathematical scope, reproduction instru
 
 ## Attribution
 
-AIMath Research indexes AI-assisted mathematics. Each project records its own research credit, evidence and licensing. Use the citation information and license of the project you use.
+AIMath Research indexes AI-assisted mathematics and records individual mathematical contributions with their source attribution. Cite the particular release or preprint for a result. [Portal citation](CITATION.cff) · [Portal license](LICENSE.md)

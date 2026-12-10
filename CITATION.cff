@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: 'For mathematical results, cite the individual release or preprint listed in the portal.'
+title: 'AIMath Research'
+authors:
+  - name: 'AIMath Project'
+repository-code: 'https://github.com/51mns/AIMath-Research'
+license: CC-BY-4.0
+references:
+  - type: article
+    title: 'Generalized discrete Markov spectra'
+    authors:
+      - family-names: Gyoda
+        given-names: Yasuaki
+    year: 2026
+    version: 'v5'
+    url: 'https://arxiv.org/abs/2512.04547v5'
