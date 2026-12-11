@@ -12,6 +12,7 @@
 | [Mirror Markov](https://github.com/51mns/Mirror-Markov) | §6.1 の印刷版の符号への反例と固定枝での修正式、§6.2 の係数の厳密正値性、§6.3 の指定された最大次数での一意性。 | Mirror Markov の変異木について Lean 4 で検証。 [v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語の説明](https://github.com/51mns/Mirror-Markov/blob/v0.2.0/README.ja.md) |
 | [Markov Polynomials](https://github.com/51mns/Markov-Polynomials) | 極限傾きを固定すると、係数エントロピーは近似列によらず、内部で厳密凹かつ実解析的。内部の三方向の漸近的な対数凹性と、剰余 ±1 の斜め帯の定理も収録。 | 手証明と一部の代数補題の Lean 検証。外部査読未実施。EVW の予想6.3全体は未解決。 [v1.0.0](https://github.com/51mns/Markov-Polynomials/releases/tag/v1.0.0) |
 | [Boolean Difference Graphs](https://github.com/51mns/Boolean-Difference-Graphs/releases/tag/v1.0.0) | 成分の直径が最大となる独立生成系を完全分類し、縮約した固定ラベル付き座標での個数を求める。 | 一般証明と独立した内部検証。優先権の主張・外部査読なし。 [v1.0.0](https://github.com/51mns/Boolean-Difference-Graphs/releases/tag/v1.0.0) |
+| [5 × 4 弱拡張ザランキエヴィチ数](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4) | 単辺グラフの最大性を仮定しない全弱許容クラスで、最大スコアは12。 | 独立実装による厳密列挙と実現例。弱限定クラスの値12は既知で、優先権は主張しない。 [固定版・再現手順](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4/blob/42768cbe839aaa06e4e67d8db876cd8881ea03bb/README.md#reproduce) |
 | [一般化離散 Markov スペクトル](GYODA.md#日本語) | なしみるく が、任意のパラメータで分数ラベルの単射性を主張した旧予想7.6に対し、無限反例族を提供。等パラメータの予想7.8は未解決。 | 行田氏のプレプリントの命題7.7と謝辞に貢献を明記。 [arXiv:2512.04547v5](https://arxiv.org/html/2512.04547v5) |
 
 ## 検証記録の読み方
