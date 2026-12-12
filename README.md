@@ -1,8 +1,8 @@
 # AIMath Research
 
-[日本語](README.ja.md) · [Preprints](#preprints) · [Research notes](#research-notes) · [References](#references)
+[日本語](README.ja.md) · [Preprints](#preprints) · [Proposed proof](#proposed-proof) · [Research notes](#research-notes) · [References](#references)
 
-Mathematical statements, proofs and reproducible computations in combinatorial optimization and the theory of Markov polynomials. The three preprints below have not undergone external peer review.
+Mathematical statements, proofs and reproducible computations in combinatorial optimization, enumerative combinatorics and the theory of Markov polynomials. The three preprints and the proposed proof below have not undergone external peer review.
 
 ## Preprints
 
@@ -33,6 +33,14 @@ Two consecutive triples on a red branch give incompatible values for the common 
 For reduced slopes $a_n/b_n \to \alpha$ with $b_n \to \infty$ and scaled coefficient coordinates tending to an interior point, the normalized logarithm of the coefficient has a sequence-independent limit. At fixed slope this entropy is real analytic with negative definite Hessian. The paper also proves strict log-concavity in three lattice directions under explicit distance and length conditions. The full Evans–Veselov–Winn Conjecture 6.3 remains open.
 
 Lean supplements cover [E1, entropy](https://github.com/51mns/Markov-Polynomials/tree/main/formalization/e1), [I1, interior log-concavity](https://github.com/51mns/Markov-Polynomials/tree/main/research/i1_lean) and [B1, slanted strips for residues ±1](https://github.com/51mns/Markov-Polynomials/tree/main/research/b1-lean).
+
+## Proposed proof
+
+### Real zeros of conditional permutation polynomials
+
+[English proof](https://github.com/51mns/Gessel-Zhuang-7-1/blob/v0.1.0/proof.pdf) · [Statement and code](https://github.com/51mns/Gessel-Zhuang-7-1) · [Reproduction](https://github.com/51mns/Gessel-Zhuang-7-1/blob/v0.1.0/REPLAY.md) · [Fixed version](https://github.com/51mns/Gessel-Zhuang-7-1/releases/tag/v0.1.0)
+
+The manuscript proposes a computer-assisted proof of [Gessel and Zhuang’s Conjecture 7.1 (a)–(g)](https://arxiv.org/pdf/2306.15785v3#page=40) for every positive length and every attainable condition. It studies the real zeros of polynomials counting peaks or left peaks of inverse permutations. The finite checks passed. The analytic argument awaits independent review and has no Lean formalization.
 
 ## Research notes
 

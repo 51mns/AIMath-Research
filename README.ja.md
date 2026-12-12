@@ -1,8 +1,8 @@
 # AIMath Research
 
-[English](README.md) · [プレプリント](#プレプリント) · [研究ノート](#研究ノート) · [関連文献](#関連文献)
+[English](README.md) · [プレプリント](#プレプリント) · [証明案](#証明案) · [研究ノート](#研究ノート) · [関連文献](#関連文献)
 
-組合せ最適化と Markov 多項式に関する定理、証明、検算資料をまとめています。以下のプレプリント3本は未査読です。
+組合せ最適化、列挙組合せ論、Markov 多項式に関する定理、証明、検算資料をまとめています。以下のプレプリント3本と証明案1本は未査読です。
 
 ## プレプリント
 
@@ -33,6 +33,14 @@ Lean では分布の存在、8状態の動的計画法、下界の議論の一�
 既約分数 $a_n/b_n \to \alpha$、$b_n \to \infty$ とし、尺度化した係数座標は極限 Newton 多角形の内部に収束するとする。係数の対数を $b_n$ で割った値の極限は近似列によらず、傾きを固定すると実解析的で Hessian は負定値となる。さらに、境界からの距離と語長に明示的な条件を課すと、格子の三方向で厳密な対数凹性が成り立つ。Evans・Veselov・Winn の予想6.3全体は未解決である。
 
 Lean 補足資料　[E1（エントロピー）](https://github.com/51mns/Markov-Polynomials/tree/main/formalization/e1) · [I1（内部の対数凹性）](https://github.com/51mns/Markov-Polynomials/tree/main/research/i1_lean) · [B1（剰余 ±1 の斜め帯）](https://github.com/51mns/Markov-Polynomials/tree/main/research/b1-lean)
+
+## 証明案
+
+### 条件を固定した順列多項式の実根性
+
+[日本語解説付きPDF](https://github.com/51mns/Gessel-Zhuang-7-1/blob/v0.1.0/proof-ja.pdf) · [英文証明](https://github.com/51mns/Gessel-Zhuang-7-1/blob/v0.1.0/proof.pdf) · [定理と検算コード](https://github.com/51mns/Gessel-Zhuang-7-1/blob/main/README.ja.md) · [固定版](https://github.com/51mns/Gessel-Zhuang-7-1/releases/tag/v0.1.0)
+
+[Gessel–Zhuang 予想7.1の全7項目（a）〜（g）](https://arxiv.org/pdf/2306.15785v3#page=40)を対象とする計算機援用の証明案です。長さと実現可能な個数を固定したとき、逆順列の山や左ピークを数える多項式が実根のみを持つことを扱います。証明に用いる有限計算は再現済みです。解析的な議論は外部未査読で、Lean による形式検証は未実施です。
 
 ## 研究ノート
 
