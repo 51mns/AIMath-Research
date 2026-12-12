@@ -1,27 +1,47 @@
 # AIMath Research
 
-**定理・証明・検証記録からたどれる数学研究ポータル。**
+[English](README.md) · [プレプリント](#プレプリント) · [研究ノート](#研究ノート) · [関連文献](#関連文献)
 
-[English](README.md)
+組合せ最適化と Markov 多項式に関する定理、証明、検算資料をまとめています。以下のプレプリント3本は未査読です。
 
-## 公開済みの成果と貢献
+## プレプリント
 
-| 研究 | 数学的な結果 | 証明と再現 |
-| --- | --- | --- |
-| [Local TP2](https://github.com/51mns/Local-TP2) | 元の問題が指定する隣接 Laurent 係数の小行列式は、終端添字を含むすべての有限経路で正。 | Lean 4 で二つの定理表現を検証。 [v1.0.0](https://github.com/51mns/Local-TP2/releases/tag/v1.0.0) · [日本語の説明](https://github.com/51mns/Local-TP2/blob/v1.0.0/README.ja.md) |
-| [Mirror Markov](https://github.com/51mns/Mirror-Markov) | §6.1 の印刷版の符号への反例と固定枝での修正式、§6.2 の係数の厳密正値性、§6.3 の指定された最大次数での一意性。 | Mirror Markov の変異木について Lean 4 で検証。 [v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [日本語の説明](https://github.com/51mns/Mirror-Markov/blob/v0.2.0/README.ja.md) |
-| [Markov Polynomials](https://github.com/51mns/Markov-Polynomials) | 極限傾きを固定すると、係数エントロピーは近似列によらず、内部で厳密凹かつ実解析的。内部の三方向の漸近的な対数凹性と、剰余 ±1 の斜め帯の定理も収録。 | [v1.0.0](https://github.com/51mns/Markov-Polynomials/releases/tag/v1.0.0) に手証明を収録。後から公開した Lean 4 の補足資料で [B1](https://github.com/51mns/Markov-Polynomials/blob/5991d77/research/b1-lean/README.md) · [I1](https://github.com/51mns/Markov-Polynomials/blob/ba5b976/research/i1_lean/README.md) · [E1](https://github.com/51mns/Markov-Polynomials/blob/532df4a/formalization/e1/README.md) の各定理を記載の範囲で形式検証。外部査読なし。EVW 予想6.3全体は未解決。 |
-| [Boolean Difference Graphs](https://github.com/51mns/Boolean-Difference-Graphs/releases/tag/v1.0.0) | 成分の直径が最大となる独立生成系を完全分類し、縮約した固定ラベル付き座標での個数を求める。 | 一般証明と独立した内部検証。優先権の主張・外部査読なし。 [v1.0.0](https://github.com/51mns/Boolean-Difference-Graphs/releases/tag/v1.0.0) |
-| [5 × 4 弱拡張ザランキエヴィチ数](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4) | 単辺グラフの最大性を仮定しない全弱許容クラスで、最大スコアは12。 | 独立実装による厳密列挙と実現例。弱限定クラスの値12は既知で、優先権は主張しない。 [固定版・再現手順](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4/blob/42768cbe839aaa06e4e67d8db876cd8881ea03bb/README.md#reproduce) |
-| [混合階層の巡回セールスマン問題（TSP）](https://github.com/51mns/TSP-Mixed-Hierarchy) | 根付き臨界カット階層の商が二重サイクルまたは単純な K₅ の場合の、巡回路の費用に関する 4/3 上界。Held–Karp 最適値との比較には、半コピー点の最適性が必要。 | Lean 4 の形式証明（65モジュール）と、厳密に検算した22頂点の例。一般の 4/3 予想の解決ではない。 [英文原稿](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/MANUSCRIPT.md) · [再現手順](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/REPLAY.md) |
-| [一般化離散 Markov スペクトル](GYODA.md#日本語) | なしみるく が、任意のパラメータで分数ラベルの単射性を主張した旧予想7.6に対し、無限反例族を提供。等パラメータの予想7.8は未解決。 | 行田氏のプレプリントの命題7.7と謝辞に貢献を明記。 [arXiv:2512.04547v5](https://arxiv.org/html/2512.04547v5) |
+### 計量巡回セールスマン問題と混合階層
 
-## 検証記録の読み方
+[論文PDF](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/v1.0.0/paper/tsp.pdf) · [定理と実装](https://github.com/51mns/TSP-Mixed-Hierarchy) · [再現手順](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/v1.0.0/REPLAY.md) · [Lean の検証範囲](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/v1.0.0/REVIEW.md#formal-boundary)
 
-リリースは版を固定したソースを示します。定理文で仮定と結論を確認し、再現手順から検証を実行できます。Lean の表示は指定の宣言に対応します。数学的なレビュー、新規性、外部査読にはそれぞれの記録を用意します。
+部分巡回路除去 LP の半整数実行可能解 $x$ が与えられたとする。根付き臨界カット階層の各商が倍化サイクルまたは単純な $K_5$ なら、両者の順序や階層の深さによらず、有理数値の計量 $c$ に対して次を満たす巡回路 $T$ を決定論的多項式時間で構成できる。
 
-今後の成果は、定理の範囲、再現手順、公開権限の確認を済ませてからこの一覧に追加します。 [研究ページの共通形式](PROJECT-FORMAT.md)
+$$
+c(T) \leq \frac{4}{3} c^\top x.
+$$
 
-## 引用とAI利用
+Held–Karp 最適値との比較には $x$ の最適性が必要となる。このクラスで LP の積分ギャップの上限は $4/3$ に一致する。実際、LP 最適解が一意かつ半整数で、どの頂点を根に選んでも $K_5$ の商がちょうど3個残り、$\mathrm{OPT}/\mathrm{HK} \to 4/3$ となる例の族が存在する。
 
-AIMath Research は AI 支援を用いた数学研究を案内し、個々の貢献は出典に沿って記載します。成果を引用するときは、該当するリリースまたは原論文を指定してください。 [ポータルの引用情報](CITATION.cff) · [ポータルのライセンス](LICENSE.md)
+Lean では分布の存在、8状態の動的計画法、下界の議論の一部を検証した。幅6の手法の証明は本文に収録し、Python 実装は別途テストした。
+
+### Mirror Markov 多項式の安定性と一意性
+
+[論文PDF](https://github.com/51mns/Mirror-Markov/blob/f8721687f178457e0575113abaaae482cda6579e/paper/mirror.pdf) · [反例の検算](https://github.com/51mns/Mirror-Markov/tree/main/paper) · [定理と仮定](https://github.com/51mns/Mirror-Markov/blob/main/README.ja.md) · [Lean 固定版](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0)
+
+[Bittmann らの初版](https://arxiv.org/abs/2602.14802v1)の予想6.1では、赤い枝上の連続する二つの三つ組から計算した共通因子の値が一致しない。変異規則に沿って符号を修正すると、両者は $q=2$ でともに16となる。修正した恒等式、根の安定性、係数の正性を示し、最大次数の多項式から頂点を一意に復元する。一意性の対象は $q=1$ に特殊化する前の多項式である。
+
+### Markov 多項式の係数エントロピーと内部の対数凹性
+
+[論文PDF](https://github.com/51mns/Markov-Polynomials/blob/d3e6dda6cd7ab8f50c7c7d973f2a3aa476b0c0e0/paper/markov.pdf) · [定理と仮定](https://github.com/51mns/Markov-Polynomials/blob/main/README.ja.md) · [再現手順](https://github.com/51mns/Markov-Polynomials/blob/main/docs/REPRODUCE.md) · [初版の証明](https://github.com/51mns/Markov-Polynomials/releases/tag/v1.0.0)
+
+既約分数 $a_n/b_n \to \alpha$、$b_n \to \infty$ とし、尺度化した係数座標は極限 Newton 多角形の内部に収束するとする。係数の対数を $b_n$ で割った値の極限は近似列によらず、傾きを固定すると実解析的で Hessian は負定値となる。さらに、境界からの距離と語長に明示的な条件を課すと、格子の三方向で厳密な対数凹性が成り立つ。Evans・Veselov・Winn の予想6.3全体は未解決である。
+
+Lean 補足資料　[E1（エントロピー）](https://github.com/51mns/Markov-Polynomials/tree/main/formalization/e1) · [I1（内部の対数凹性）](https://github.com/51mns/Markov-Polynomials/tree/main/research/i1_lean) · [B1（剰余 ±1 の斜め帯）](https://github.com/51mns/Markov-Polynomials/tree/main/research/b1-lean)
+
+## 研究ノート
+
+- **[Local TP2](https://github.com/51mns/Local-TP2/blob/main/README.ja.md)**　すべての有限経路で、指定された隣接 Laurent 係数の小行列式が末端の添字まで厳密に正となる。[Lean 固定版](https://github.com/51mns/Local-TP2/releases/tag/v1.0.0) · [再現手順](https://github.com/51mns/Local-TP2#reproducing-the-check)
+- **[Boolean 差分グラフ](https://github.com/51mns/Boolean-Difference-Graphs)**　成分の直径が最大値 $2^r-1$ に達する独立な生成元 $r$ 個の系を分類する。固定したラベル付き $r$ 座標で、順序と各生成元の符号を同一視した個数は $2^{r-1}r!$ となる。[証明](https://github.com/51mns/Boolean-Difference-Graphs/blob/v1.0.0/NOTE.md)
+- **[5 × 4 弱拡張ザランキエヴィチ問題](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4)**　単辺グラフの最大性を仮定しない全弱許容クラスの最大スコア12を、二つの厳密列挙と実現例で検算した。弱限定クラスの値12は既知である。[再現手順](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4#reproduce)
+
+## 関連文献
+
+[一般化離散 Markov スペクトル](GYODA.md#日本語)では、[行田氏の第5版・命題7.7](https://arxiv.org/html/2512.04547v5)に掲載された旧予想7.6の無限反例族を紹介する。等パラメータに限定した予想7.8は未解決である。
+
+引用には各原稿または該当する固定版をお使いください。[一覧の引用情報](CITATION.cff) · [ライセンス](LICENSE.md)

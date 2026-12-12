@@ -1,27 +1,47 @@
 # AIMath Research
 
-**Reproducible mathematics, with statements, proofs and verification records.**
+[日本語](README.ja.md) · [Preprints](#preprints) · [Research notes](#research-notes) · [References](#references)
 
-[日本語](README.ja.md)
+Mathematical statements, proofs and reproducible computations in combinatorial optimization and the theory of Markov polynomials. The three preprints below have not undergone external peer review.
 
-## Public results and contributions
+## Preprints
 
-| Project | Mathematical result | Evidence |
-| --- | --- | --- |
-| [Local TP2](https://github.com/51mns/Local-TP2) | The specified adjacent Laurent-coefficient minor is positive along every finite path in the original problem, including the terminal index. | Lean 4 verifies both endpoint formulations. [Release v1.0.0](https://github.com/51mns/Local-TP2/releases/tag/v1.0.0) · [Replay](https://github.com/51mns/Local-TP2#reproducing-the-check) |
-| [Mirror Markov](https://github.com/51mns/Mirror-Markov) | A counterexample to the printed §6.1 sign, a corrected fixed-branch identity, strict coefficient positivity in §6.2, and the specified maximum-degree uniqueness in §6.3. | Lean 4 verifies the named statements in the mirror mutation tree. [Release v0.2.0](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0) · [Replay](https://github.com/51mns/Mirror-Markov/blob/v0.2.0/README.md#reproduce) |
-| [Markov Polynomials](https://github.com/51mns/Markov-Polynomials) | Sequence-independent coefficient entropy, strictly concave and real analytic in the interior at each fixed limiting slope. Also gives eventual three-direction interior log-concavity and a slanted-strip theorem for the residues ±1. | [Release v1.0.0](https://github.com/51mns/Markov-Polynomials/releases/tag/v1.0.0) contains the hand proofs. Later Lean 4 supplements verify the stated scope of [B1](https://github.com/51mns/Markov-Polynomials/blob/5991d77/research/b1-lean/README.md) · [I1](https://github.com/51mns/Markov-Polynomials/blob/ba5b976/research/i1_lean/README.md) · [E1](https://github.com/51mns/Markov-Polynomials/blob/532df4a/formalization/e1/README.md). No external peer review. EVW Conjecture 6.3 remains open. |
-| [Boolean Difference Graphs](https://github.com/51mns/Boolean-Difference-Graphs/releases/tag/v1.0.0) | Classifies independent generator systems attaining the maximum component diameter and counts the systems on fixed labelled reduced coordinates. | General proof and independent internal checks. No priority or external peer-review claim. [Release v1.0.0](https://github.com/51mns/Boolean-Difference-Graphs/releases/tag/v1.0.0) |
-| [Weak Augmented Zarankiewicz 5 × 4](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4) | The full simple weak-admissible class has maximum score 12 on a 5 × 4 grid, without requiring a maximum-size singleton graph. | Exact independent enumerations and a verified witness. The weak limited value 12 is already known; no priority claim. [Fixed note and replay](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4/blob/42768cbe839aaa06e4e67d8db876cd8881ea03bb/README.md#reproduce) |
-| [Mixed-hierarchy TSP](https://github.com/51mns/TSP-Mixed-Hierarchy) | A 4/3 tour-existence bound for mixed doubled-cycle and simple K₅ critical hierarchies. The Held–Karp comparison requires that the half-copy point be optimal. | Lean 4 proof (65 modules) and an exact 22-vertex example. Not the general 4/3 conjecture. [Research note](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/MANUSCRIPT.md) · [Replay](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/55c7ad5ee98f1f8d74eb76a153161fb30ce22c9e/REPLAY.md) |
-| [Generalized discrete Markov spectra](GYODA.md) | なしみるく supplied an infinite family of counterexamples to the former Conjecture 7.6, which asserted that the map from fraction labels to generalized Markov numbers is injective for arbitrary parameters. The equal-parameter Conjecture 7.8 remains open. | The contribution is credited in Yasuaki Gyoda’s preprint, immediately before Proposition 7.7 and in the acknowledgements. [arXiv:2512.04547v5](https://arxiv.org/html/2512.04547v5) |
+### Metric TSP with mixed critical hierarchies
 
-## How to read the evidence
+[Paper](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/v1.0.0/paper/tsp.pdf) · [Theorems and code](https://github.com/51mns/TSP-Mixed-Hierarchy) · [Reproduction](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/v1.0.0/REPLAY.md) · [Scope of the Lean proofs](https://github.com/51mns/TSP-Mixed-Hierarchy/blob/v1.0.0/REVIEW.md#formal-boundary)
 
-A release links to a versioned source snapshot. Its theorem statement fixes the mathematical scope. Its replay instructions specify what can be checked from source. A Lean verification label applies to the named declarations. Repository review, publication priority and human peer review have separate records.
+Let $x$ be a supplied half-integral feasible point of the subtour LP. Suppose every quotient in its rooted critical-cut hierarchy is a doubled cycle or a simple $K_5$, in any order and at any depth. For rational metric costs $c$, a deterministic polynomial-time algorithm constructs a tour $T$ with
 
-New results enter this index after their mathematical scope, reproduction instructions and publication permissions are checked. [Research project format](PROJECT-FORMAT.md)
+$$
+c(T) \leq \frac{4}{3} c^\top x.
+$$
 
-## Attribution
+Comparison with the Held–Karp optimum requires an optimal input point. The bound is sharp as an LP gap. There is a family with a unique half-integral optimum, exactly three $K_5$ quotients at every root and $\mathrm{OPT}/\mathrm{HK} \to 4/3$.
 
-AIMath Research indexes AI-assisted mathematics and records individual mathematical contributions with their source attribution. Cite the particular release or preprint for a result. [Portal citation](CITATION.cff) · [Portal license](LICENSE.md)
+Lean covers the distribution and the eight-mask optimization, and parts of the lower-bound argument. The width-six algorithm has a written proof. The Python implementations have separate computational tests.
+
+### Stability and uniqueness for mirror Markov polynomials
+
+[Paper](https://github.com/51mns/Mirror-Markov/blob/f8721687f178457e0575113abaaae482cda6579e/paper/mirror.pdf) · [Check the counterexample](https://github.com/51mns/Mirror-Markov/tree/main/paper) · [Lean theorems](https://github.com/51mns/Mirror-Markov) · [Formal proof release](https://github.com/51mns/Mirror-Markov/releases/tag/v0.2.0)
+
+Two consecutive triples on a red branch give incompatible values for the common factor in Conjecture 6.1 of [Bittmann et al., v1](https://arxiv.org/abs/2602.14802v1). With the mutation sign, both values at $q=2$ are 16. The paper proves a corrected branch identity, studies stability and coefficient positivity, and recovers a vertex from its maximum-degree polynomial. The uniqueness result concerns the polynomial before specialization at $q=1$.
+
+### Entropy and interior log-concavity of Markov polynomial coefficients
+
+[Paper](https://github.com/51mns/Markov-Polynomials/blob/d3e6dda6cd7ab8f50c7c7d973f2a3aa476b0c0e0/paper/markov.pdf) · [Theorem statements](https://github.com/51mns/Markov-Polynomials/blob/main/docs/THEOREMS.md) · [Reproduction](https://github.com/51mns/Markov-Polynomials/blob/main/docs/REPRODUCE.md) · [Written proofs](https://github.com/51mns/Markov-Polynomials/releases/tag/v1.0.0)
+
+For reduced slopes $a_n/b_n \to \alpha$ with $b_n \to \infty$ and scaled coefficient coordinates tending to an interior point, the normalized logarithm of the coefficient has a sequence-independent limit. At fixed slope this entropy is real analytic with negative definite Hessian. The paper also proves strict log-concavity in three lattice directions under explicit distance and length conditions. The full Evans–Veselov–Winn Conjecture 6.3 remains open.
+
+Lean supplements cover [E1, entropy](https://github.com/51mns/Markov-Polynomials/tree/main/formalization/e1), [I1, interior log-concavity](https://github.com/51mns/Markov-Polynomials/tree/main/research/i1_lean) and [B1, slanted strips for residues ±1](https://github.com/51mns/Markov-Polynomials/tree/main/research/b1-lean).
+
+## Research notes
+
+- **[Local TP2](https://github.com/51mns/Local-TP2)**. Strict positivity of the specified adjacent Laurent-coefficient minors along every finite path, including the terminal index. [Lean release](https://github.com/51mns/Local-TP2/releases/tag/v1.0.0) · [Replay](https://github.com/51mns/Local-TP2#reproducing-the-check)
+- **[Boolean difference graphs](https://github.com/51mns/Boolean-Difference-Graphs)**. Classification of independent systems of $r$ generators attaining component diameter $2^r-1$. The count on $r$ fixed labelled coordinates, modulo ordering and individual signs, is $2^{r-1}r!$. [Proof](https://github.com/51mns/Boolean-Difference-Graphs/blob/v1.0.0/NOTE.md)
+- **[Weak augmented Zarankiewicz problem on a 5 × 4 grid](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4)**. Two exact enumerations and a witness establish score 12 as the maximum in the full simple weak-admissible class. The value 12 for the weak limited class was already known. [Reproduction](https://github.com/51mns/Weak-Augmented-Zarankiewicz-5x4#reproduce)
+
+## References
+
+[Generalized discrete Markov spectra](GYODA.md) records the infinite family of counterexamples to the former Conjecture 7.6 in [Gyoda, v5, Proposition 7.7](https://arxiv.org/html/2512.04547v5). The equal-parameter Conjecture 7.8 remains open.
+
+For each result, cite the specific paper or versioned release. [Index citation](CITATION.cff) · [License](LICENSE.md)
